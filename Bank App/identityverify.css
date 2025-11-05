@@ -1,0 +1,71 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0a472e, #088b5b);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.verify-container {
+  background: #ffffff;
+  color: #222;
+  padding: 40px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.verify-container h2 {
+  color: #0a472e;
+  margin-bottom: 15px;
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+
+.verify-container p {
+  font-size: 14px;
+  color: #444;
+}
+
+.id-options {
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-around;
+  font-weight: 600;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #0a472e;
+  outline: none;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+#verifyBtn {
+  background: #0a472e;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#verifyBtn:hover {
+  background: #088b5b;
+}
+
+#status {
+  margin-top: 15px;
+  font-weight: 600;
+}

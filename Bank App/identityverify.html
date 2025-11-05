@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identity Verification</title>
+  <link rel="stylesheet" href="identityverify.css" />
+  <link rel="icon" type="image/png" href="basco.png"/>
+</head>
+<body>
+  <div class="verify-container">
+    <h2>Verify Your Identity</h2>
+    <p>Please verify your identity using BVN or NIN to continue.</p>
+
+    <form id="idForm">
+      <div class="id-options">
+        <label><input type="radio" name="idType" value="BVN" checked> BVN</label>
+        <label><input type="radio" name="idType" value="NIN"> NIN</label>
+      </div>
+
+      <input
+        type="number"
+        id="idNumber"
+        placeholder="Enter your BVN or NIN"
+        required
+      />
+
+      <button type="submit" id="verifyBtn">Verify</button>
+      <p id="status"></p>
+    </form>
+  </div>
+
+  <script src="identityverify.js"></script>
+</body>
+</html>

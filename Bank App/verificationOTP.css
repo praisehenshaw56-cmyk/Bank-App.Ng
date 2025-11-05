@@ -1,0 +1,60 @@
+body {
+  font-family: serif;
+  background: linear-gradient(135deg, #004d00, #009933);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+#butt {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 25px rgba(55, 212, 133, 0.6);
+  border-radius: 25px;
+  text-align: center;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 400px;
+}
+
+h2 {
+  color: green;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 70%;
+  height: 35px;
+  border-radius: 20px;
+  border: 1px solid green;
+  padding-left: 10px;
+  font-size: 16px;
+  outline: none;
+  color: green;
+}
+
+#sent {
+  width: 60%;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  background: green;
+  color: white;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+#p, #pr {
+  color: green;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+#resendBtn {
+  color: lightgreen;
+  text-decoration: none;
+  font-weight: bold;
+}

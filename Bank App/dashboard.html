@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Dashboard — Multi Transactions</title>
+  <style>
+.fund-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center; /* start at bottom */
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .fund-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Modal content */
+  .fund-modal-content {
+    background: #fff;
+    border-radius: 20px 20px 0 0; /* rounded top corners */
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .fund-modal.active .fund-modal-content {
+    transform: translateY(0);
+  }
+
+  /* Headings and inputs */
+  .fund-modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .fund-modal-content p {
+    margin: 0 0 15px;
+    font-size: 14px;
+    color: #64748b;
+  }
+  .fund-modal-content input {
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+  }
+
+  /* Actions */
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+  .modal-actions .btn {
+    flex: 1;
+    padding: 10px 0;
+    font-weight: 700;
+  }
+
+  /* Responsive */
+  @media(min-width: 500px){
+    .fund-modal-content {
+      border-radius: 14px;
+    }
+  }
+    
+    :root {
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== Sidebar ===== */
+    aside.sidebar {
+      width: 240px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 0 20px 20px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+     .logo-mark img{
+      width: 250px;
+      height: 70px;
+      animation: spin 5s linear infinite;
+     }
+     @keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+    .logo-mark {
+      background: transparent;
+      color: white;
+      font-weight: 800;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .logo-text small { color: var(--text-muted); }
+
+    nav.nav { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    nav.nav a {
+      text-decoration: none; color: var(--text-dark);
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 10px;
+      font-weight: 600; transition: 0.25s;
+    }
+    nav.nav a:hover, nav.nav a.active {
+      background: var(--green-light); color: var(--green);
+    }
+
+    .sidebar .footer {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ===== Main layout ===== */
+    main {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ===== Topbar ===== */
+    header.topbar {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-bar {
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      width: 240px;
+    }
+
+    .actions { display: flex; align-items: center; gap: 10px; }
+
+    /* ===== Buttons ===== */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn.green { background: var(--green); color: white; }
+    .btn.outline { border: 1px solid #e2e8f0; background: white; }
+    .btn:hover { opacity: 0.9; }
+
+    .profile {
+      display: flex; align-items: center; gap: 10px;
+      background: #f8fafc; padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--green); color: white;
+      font-weight: 800; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .profile small { display: block; color: var(--text-muted); font-size: 12px; }
+
+    /* ===== Dashboard Cards ===== */
+    .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 50px;
+}
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+/* Card selection styling */
+.card-selection h4 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.cards-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.card-item {
+  flex: 1 1 120px;
+  background: var(--white);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: 0.2s;
+  text-align: center;
+}
+
+.card-item.selected {
+  border-color: var(--green);
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.5);
+}
+
+.card-item img {
+  width: 40px;
+  height: 28px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.card-item small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+    .card h4 { font-size: 13px; color: var(--text-muted); margin: 0; }
+    .card .value { font-weight: 800; font-size: 20px; }
+
+    /* ===== Overview Grid ===== */
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .overview, .right-side {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .transactions { display: flex; flex-direction: column; gap: 10px; }
+
+    .transaction {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #f1f5f9;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .transaction .meta { display: flex; align-items: center; gap: 10px; }
+    .transaction img { width: 36px; height: 36px; border-radius: 8px; }
+    .transaction small { color: var(--text-muted); font-size: 12px; }
+
+    /* ===== Multi Transaction Section ===== */
+    .payment-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .payment-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .payment-info select,
+    .payment-info input {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      flex: 1;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+    }
+     /* ===== Multi Transaction Section ===== */
+    .payment-card1 {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .payment-info1 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .payment-info1 input {
+      padding: 15px 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      width: 20px auto;
+      outline: 0;
+      flex: 1;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+    }
+    .overview ,.right-side1 {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark"><img src="basco.png"/></div>
+      <div class="logo-text">
+        <strong>BANK APP</strong><br />
+        <small>Admin Dashboard</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="active">🏠 Dashboard</a>
+      <a href="#">💸 Transfers</a>
+      <a href="#">💳 Cards</a>
+      <a href="#">📂 Accounts</a>
+      <a href="#">⚙️ Settings</a>
+    </nav>
+
+    <div class="footer">Bank App © 2025<br>All rights reserved</div>
+  </aside>
+
+ <!-- ===== MAIN AREA ===== -->
+<main>
+  <!-- Dashboard Page -->
+  <section id="dashboardPage">
+    <header class="topbar">
+      <div class="search-bar">🔍
+        <input type="text" placeholder="Search transactions, Transfers..." />
+      </div>
+      <div class="actions">
+        <button class="btn outline">Transactions</button>
+        <button class="btn green" id="Fund">+ Add Fund</button>
+        <div class="profile">
+          <div class="avatar" id="avatar"></div>
+          <div>
+            <strong id="userName"></strong>
+            <small id="userEmail"></small>
+          </div>
+        </div>
+      </div>
+    </header><br>
+
+    <section class="cards">
+      <div class="card">
+        <h4>Available balance</h4>
+        <div class="value" id="balance">₦0</div>
+      </div>
+      <div class="card">
+        <h4>Today volume</h4>
+        <div class="value" id="todayVolume">₦0</div>
+      </div>
+      <div class="card">
+        <h4>Pending transfers</h4>
+        <div class="value" id="pendingTransfers">0</div>
+      </div>
+    </section><br>
+
+    <section class="grid">
+      <div class="overview">
+        <h3>Recent Transactions</h3>
+        <div class="transactions" id="transactionsList"></div>
+      </div>
+
+      <div class="payment-card">
+  <h3>New Transaction</h3>
+
+  <!-- Card Selection -->
+  <div class="card-selection">
+    <h4>Select Card</h4>
+    <div class="cards-container" id="cardsContainer">
+      <!-- Cards will be rendered here -->
+    </div>
+  </div>
+
+  <div class="payment-info">
+    <select id="transactionType">
+      <option value="transfer">Bank Transfer</option>
+      <option value="airtime">Buy Airtime</option>
+      <option value="data">Buy Data</option>
+      <option value="subscription">Subscription</option>
+    </select>
+    <input type="text" id="recipient" placeholder="Account No / Phone / Provider" />
+    <input type="number" id="amount" placeholder="Amount (₦)" />
+  </div>
+  <button class="btn green" id="confirmBtn">Proceed</button>
+</div>
+    </section>
+  </section>
+ 
+ <!-- Transfer Page -->
+  <section id="transferPage" style="display:none;">
+   
+  <div class="right-side1">
+        <div class="payment-card1">
+    <h3>To Bank</h3>
+          <div class="payment-info1">
+            <input type="text" id="transferRecipient" placeholder="Account No" />
+        <input type="number" id="transferAmount" placeholder="Amount (₦)" />
+          </div><br><br>
+          <button class="btn green" id="transferBtn">Send Transfer</button>
+        </div>
+      </div>
+    </section>
+  </section>
+   
+  </section>
+</main>
+
+  <!-- Add this Paystack script just before the closing </body> tag -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<script>
+  let users = JSON.parse(localStorage.getItem("bank_users")) || [{
+    name: "John Doe",
+    email: "praisehenshaw56@gmail.com",
+    balance: 55000,
+    transactions: [
+      { name: "Apple Inc.", detail: "App Store — 4012", amount: -550 },
+      { name: "Pinterest", detail: "Subscription — 5214", amount: -120 },
+      { name: "Warner Bros.", detail: "Cinema — 2228", amount: -70 },
+    ]
+  }];
+
+  let currentUser = users[0];
+
+  // ====== Load Dashboard ======
+  function loadDashboard() {
+    document.getElementById("userName").innerText = currentUser.name;
+    document.getElementById("userEmail").innerText = currentUser.email;
+    document.getElementById("avatar").innerText = currentUser.name.charAt(0).toUpperCase();
+    document.getElementById("balance").innerText = `₦${currentUser.balance.toLocaleString()}`;
+    renderTransactions();
+  }
+
+  // ====== Render Transactions ======
+  function renderTransactions() {
+    const container = document.getElementById("transactionsList");
+    container.innerHTML = "";
+    currentUser.transactions.slice().reverse().forEach(t => {
+      const div = document.createElement("div");
+      div.className = "transaction";
+      div.innerHTML = `
+        <div class="meta">
+          <img src="https://assets.codepen.io/285131/apple.svg" alt="">
+          <div class="txt">
+            <strong>${t.name}</strong>
+            <small>${t.detail}</small>
+          </div>
+        </div>
+        <small>${t.amount < 0 ? "−" : "+"} ₦${Math.abs(t.amount).toLocaleString()}</small>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  const modal = document.createElement("div");
+  modal.innerHTML = `
+    <div id="fundModal" class="fund-modal">
+      <div class="fund-modal-content">
+        <h3>Add Fund</h3>
+        <p>Enter amount to fund your account</p>
+        <input type="number" id="fundAmountInput" placeholder="₦ Amount" />
+        <div class="modal-actions">
+          <button id="cancelFund" class="btn outline">Cancel</button>
+          <button id="proceedFund" class="btn green">Proceed</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const fundModal = document.getElementById("fundModal");
+  const fundAmountInput = document.getElementById("fundAmountInput");
+
+  // Show modal on click
+  document.getElementById("Fund").addEventListener("click", () => {
+    fundModal.classList.add("active");
+    fundAmountInput.value = "";
+    fundAmountInput.focus();
+  });
+
+  // Cancel modal
+  document.getElementById("cancelFund").addEventListener("click", () => {
+    fundModal.classList.remove("active");
+  });
+
+  // Proceed with Paystack
+  document.getElementById("proceedFund").addEventListener("click", () => {
+    const fundAmount = parseFloat(fundAmountInput.value);
+    if (!fundAmount || fundAmount <= 0) {
+      alert("Enter a valid amount!");
+      return;
+    }
+
+    const handler = PaystackPop.setup({
+      key: "pk_live_e12f29d2699eaafda25a49566567fe0398cc6fff",
+      email: currentUser.email,
+      amount: fundAmount * 100,
+      currency: "NGN",
+      ref: 'FUND-' + Math.floor(Math.random() * 1000000000 + 1),
+      metadata: {
+        custom_fields: [
+          { display_name: "Customer Name", variable_name: "customer_name", value: currentUser.name }
+        ]
+      },
+      callback: function(response) {
+        currentUser.balance += fundAmount;
+        currentUser.transactions.push({
+          name: "Account Funding BA",
+          detail: `Paystack Ref: ${response.reference}`,
+          amount: fundAmount
+        });
+        localStorage.setItem("bank_users", JSON.stringify(users));
+        fundModal.classList.remove("active");
+        alert("Account funded successfully ✅");
+        loadDashboard();
+      },
+      onClose: function() {
+        alert("Payment window closed.");
+      }
+    });
+
+    handler.openIframe();
+  });
+// Example saved cards for the user
+const savedCards = [
+  { type: "Visa", last4: "1234", img: "https://img.icons8.com/color/48/000000/visa.png" },
+  { type: "MasterCard", last4: "5678", img: "https://img.icons8.com/color/48/000000/mastercard.png" },
+  { type: "Verve", last4: "9012", img: "https://img.icons8.com/color/48/000000/verve.png" }
+];
+
+const cardsContainer = document.getElementById("cardsContainer");
+let selectedCard = null;
+
+function renderCards() {
+  cardsContainer.innerHTML = "";
+  savedCards.forEach((card, index) => {
+    const div = document.createElement("div");
+    div.className = "card-item";
+    div.innerHTML = `
+      <img src="${card.img}" alt="${card.type}" />
+      <strong>${card.type}</strong>
+      <small>**** ${card.last4}</small>
+    `;
+    div.addEventListener("click", () => {
+      selectedCard = card;
+      document.querySelectorAll(".card-item").forEach(c => c.classList.remove("selected"));
+      div.classList.add("selected");
+    });
+    cardsContainer.appendChild(div);
+  });
+}
+
+// Initialize card selection
+renderCards();
+
+// Update transaction logic to check for selected card
+document.getElementById("confirmBtn").addEventListener("click", () => {
+  const type = document.getElementById("transactionType").value;
+  const recipient = document.getElementById("recipient").value.trim();
+  const amt = parseFloat(document.getElementById("amount").value);
+
+  if (!selectedCard) return alert("Please select a card!");
+  if (!recipient || !amt || amt <= 0) return alert("Enter valid recipient and amount!");
+  if (amt > currentUser.balance) return alert("Insufficient balance!");
+
+  let description = "";
+  let displayName = "";
+
+  switch (type) {
+    case "transfer":
+      description = `Transfer to account ${recipient} using ${selectedCard.type} ****${selectedCard.last4}`;
+      displayName = "Bank Transfer";
+      break;
+    case "airtime":
+      description = `Airtime purchase for ${recipient} using ${selectedCard.type} ****${selectedCard.last4}`;
+      displayName = "Airtime Top-up";
+      break;
+    case "data":
+      description = `Data bundle for ${recipient} using ${selectedCard.type} ****${selectedCard.last4}`;
+      displayName = "Data Purchase";
+      break;
+    case "subscription":
+      description = `Subscription payment for ${recipient} using ${selectedCard.type} ****${selectedCard.last4}`;
+      displayName = "Subscription";
+      break;
+  }
+
+  currentUser.balance -= amt;
+  currentUser.transactions.push({ name: displayName, detail: description, amount: -amt });
+  localStorage.setItem("bank_users", JSON.stringify(users));
+
+  // Reset inputs
+  document.getElementById("recipient").value = "";
+  document.getElementById("amount").value = "";
+  selectedCard = null;
+  document.querySelectorAll(".card-item").forEach(c => c.classList.remove("selected"));
+
+  alert(`${displayName} successful ✅`);
+  loadDashboard();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Bank App</title>
+  <link rel="icon" type="image/png" href="basco.png"/>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="login-box">
+    <h2>Welcome Back</h2>
+    <img src="basco.png" alt="Bank Logo" />
+    <form onsubmit="return handleLogin(event)">
+      <label>Phone Number:<br>
+        <input type="tel" id="phone" value="+234 " required />
+      </label><br><br>
+
+      <label>Pin (6 digits):<br>
+        <input type="number" id="pin" value="Eg ******" required />
+      </label><br><br>
+
+      <input type="submit" id="sub" value="Login" />
+    </form>
+     </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

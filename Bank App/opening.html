@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank App</title>
+   <link rel="icon" type="image/png" href="basco.png"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #004d40, #00c853);
+      color: white;
+      font-family: 'Garamond', serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 0.2rem;
+      margin-top: 1.2rem;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.4s forwards;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.8s forwards;
+    }
+
+    .spinner {
+      margin-top: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top: 4px solid #00ffcc;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 1.2s forwards, spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); border-top: #00ffcc;}
+      25%{transform: rotate(90deg);border-right: #00ffcc;}
+      50%{transform: rotate(180deg);border-bottom: #00ffcc;}
+      75%{transform: rotate(270deg);border-left: #00ffcc;}
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 1rem;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <img src="basco.png" alt="Bank App Logo">
+  <h1>Bank App</h1>
+  <p id="status">Initializing...</p>
+  <div class="spinner"></div>
+
+  <footer>© 2025 Bank App. All rights reserved.</footer>
+
+  <script>
+    // Simulate real loading
+    document.addEventListener('DOMContentLoaded', () => {
+      const statusText = document.getElementById('status');
+
+      // Step 1: Simulate checking stored user
+      setTimeout(() => {
+        statusText.textContent = "Checking user session...";
+      }, 4000);
+
+      // Step 2: Simulate API or database delay
+      setTimeout(() => {
+        const user = JSON.parse(localStorage.getItem('bank_user') || 'null');
+        statusText.textContent = user ? "Welcome back, " + user.name + "!" : "Redirecting to login...";
+
+        // Step 3: Redirect based on user presence
+        setTimeout(() => {
+          if (user) {
+            window.location.href = "login.html";
+          } else {
+            window.location.href = "login.html";
+          }
+        }, 5000);
+      }, 4000);
+    });
+  </script>
+</body>
+</html>

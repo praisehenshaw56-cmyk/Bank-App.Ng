@@ -1,0 +1,120 @@
+/* Page setup */
+body {
+  font-family: 'Garamond', serif;
+  background: linear-gradient(135deg, #036b2e, #0fa057);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: green;
+}
+
+/* Signup card */
+#div {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 18px rgba(55, 212, 133, 0.5);
+  border-radius: 18px;
+  padding: 30px 25px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  transition: 0.25s ease;
+}
+
+#div:hover {
+  box-shadow: 0 0 25px rgba(55, 212, 133, 0.6);
+  transform: translateY(-4px);
+}
+
+/* Heading */
+h2 {
+  color: green;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}
+
+/* Logo */
+img {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  animation: roll 3s linear infinite;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+@keyframes roll {
+  100% { transform: rotate(360deg); }
+}
+
+/* Labels */
+label {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  color: green;
+  text-align: left;
+  margin-left: 6%;
+  margin-bottom: 3px;
+}
+
+/* Inputs */
+input {
+  width: 88%;
+  height: 38px;
+  border-radius: 20px;
+  border: 1px solid green;
+  padding-left: 12px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: green;
+  outline: none;
+  transition: 0.3s;
+  background: #ffffff;
+}
+
+input:focus {
+  border-color: #0fdc75;
+  box-shadow: 0 0 5px #0fdc75;
+}
+
+/* Submit button */
+#next {
+  width: 65%;
+  border-radius: 22px;
+  height: 42px;
+  border: none;
+  color: white;
+  background: green;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#next:hover {
+  background: #0fa057;
+  transform: scale(1.03);
+}
+
+/* Bottom link */
+p {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 15px;
+  color: green;
+}
+
+p a {
+  color: #006600;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+}

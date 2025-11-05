@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP | Bank App</title>
+  <link rel="stylesheet" href="verificationOTP.css">
+   <link rel="icon" type="image/png" href="basco.png"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div id="butt">
+    <h2>Verify OTP</h2>
+    <p id="p">An OTP has been sent to your email.</p>
+
+    <form id="otpForm">
+      <input type="number" id="otpInput" placeholder="Enter OTP" required><br><br>
+      <button id="sent" type="submit">Verify</button>
+    </form>
+
+    <p id="pr">Didn’t receive OTP?</p>
+    <a href="resend otp.html" id="resendBtn">Resend OTP <b id="timer">(1:00)</b></a>
+  </div>
+
+  <script src="verificationOTP.js"></script>
+</body>
+</html>

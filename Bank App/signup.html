@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup | Bank App</title>
+  <link rel="icon" type="image/png" href="basco.png"/>
+  <link rel="stylesheet" href="signup.css">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="div">
+    <h2>Create Your Account</h2>
+    <img src="basco.png" alt="Bank Logo">
+
+    <form id="signupForm" onsubmit="return handleSignup(event)">
+      <label>Full Name:<br>
+        <input type="text" id="name" placeholder="John Doe" autocomplete="on" required>
+      </label><br>
+
+      <label>Phone Number:<br>
+        <input type="tel" id="phone" placeholder="Eg +2347010976074" autocomplete="on" required>
+      </label><br>
+
+      <label>Email Address:<br>
+        <input type="email" id="email" placeholder="johndoe@gmail.com" autocomplete="on" required>
+      </label><br>
+
+      <label>Choose PIN (6 digits):<br>
+        <input type="number" id="pin" placeholder="******" required>
+      </label><br>
+
+      <input type="submit" id="next" value="Sign Up">
+    </form>
+
+    <p style="text-align:center;color:green;">Already have an account? 
+      <a href="login.html" style="color:green;font-weight:bold;">Login</a>
+    </p>
+  </div>
+
+  <script src="signup.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="signup.js"></script>
+
+</body>
+</html>
